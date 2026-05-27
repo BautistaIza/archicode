@@ -1,0 +1,18 @@
+services:
+  archicode-dev:
+    image: node:20-slim
+    container_name: archicode_dev
+    working_dir: /app
+    command: sh -lc "npm install && npm run dev -- --host 0.0.0.0"
+    volumes:
+      - ./:/app:cached
+    ports:
+      - "5173:5173"
+    environment:
+      - NODE_ENV=development
+    networks:
+      - proxy-network
+
+networks:
+  proxy-network:
+    external: true

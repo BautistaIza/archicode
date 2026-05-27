@@ -1,0 +1,11 @@
+services:
+  archicode-server:
+    build: .
+    container_name: archicode_app
+    restart: always
+    networks:
+      - proxy-network
+
+networks:
+  proxy-network:
+    external: true
